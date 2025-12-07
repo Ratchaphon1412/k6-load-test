@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  k6:
+    image: grafana/k6:latest
+    container_name: k6_load_tester
+    
+    # *** 1. อ่านค่าจากไฟล์ .env ***
+    env_file:
+      - .env
+
+    # *** 2. ส่งค่า TARGET_URL เข้าไปใน K6 Container ***
+    environment:
+      - TARGET_URL=${TARGET_URL} 
+      
+    # Mount scripts และใช้ Dockerfile ที่มี Node/TypeScript สำหรับ Compile
+    volumes:
+      # Mount โฟลเดอร์ scripts ทั้งหมด
+      - ./scripts:/home/k6/scripts
+      # Mount tsconfig.json
+      - ./tsconfig.json:/home/k6/tsconfig.json
+      
+    # เราจะรันด้วยคำสั่งแยกต่างหาก
+    network_mode: "host"
+    

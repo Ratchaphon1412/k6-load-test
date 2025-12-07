@@ -1,0 +1,23 @@
+{
+  "name": "k6-loadtesting",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ratchaphon1412/k6-load-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ratchaphon1412/k6-load-test/issues"
+  },
+  "homepage": "https://github.com/Ratchaphon1412/k6-load-test#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/k6": "^1.4.0"
+  }
+}
